@@ -1,0 +1,19 @@
+
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings (never commit machine-specific config)
+.claude/settings.local.json
+
+# Secrets (defensive: this repo should never contain any)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.keystore
+id_rsa*
+
+# Python
+__pycache__/
+*.pyc

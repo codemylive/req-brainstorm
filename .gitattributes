@@ -1,0 +1,14 @@
+# Normalize line endings on checkout.
+* text=auto
+
+# POSIX scripts must keep LF: a CRLF shebang breaks `#!/bin/sh` on clone.
+*.sh text eol=lf
+*.py text eol=lf
+
+# PowerShell scripts are consumed on Windows.
+*.ps1 text eol=crlf
+
+# Binary-ish file types stay untouched.
+*.png binary
+*.jpg binary
+*.gif binary

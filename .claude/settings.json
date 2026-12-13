@@ -1,0 +1,73 @@
+{
+  "skillOverrides": {
+    "fw-tacit-knowledge": "name-only",
+    "fw-assumption-mapping": "name-only",
+    "fw-laddering-jtbd": "name-only",
+    "fw-kano": "name-only",
+    "fw-premortem-johari": "name-only",
+    "fw-negative-requirements": "name-only",
+    "req-lens-common": "name-only",
+    "req-output-contract": "name-only",
+    "fw-mece": "name-only",
+    "fw-5w2h": "name-only",
+    "fw-minto": "name-only",
+    "fw-scqa": "name-only",
+    "fw-first-principles": "name-only",
+    "fw-5-whys": "name-only",
+    "fw-fishbone": "name-only",
+    "fw-second-order": "name-only",
+    "fw-eisenhower": "name-only",
+    "fw-swot-pestel": "name-only",
+    "fw-regret-minimization": "name-only",
+    "fw-cynefin": "name-only",
+    "fw-scamper": "name-only",
+    "fw-six-hats": "name-only",
+    "fw-lateral": "name-only",
+    "fw-paul-elder": "name-only",
+    "fw-ladder-of-inference": "name-only",
+    "fw-toulmin": "name-only",
+    "fw-red-team": "name-only",
+    "fw-deductive-inductive": "name-only",
+    "fw-syllogism": "name-only",
+    "fw-abductive": "name-only",
+    "fw-hypothesis-driven": "name-only",
+    "fw-iceberg": "name-only",
+    "fw-feedback-loops": "name-only",
+    "fw-stock-flow": "name-only",
+    "fw-bayesian": "name-only",
+    "fw-expected-value": "name-only",
+    "fw-black-swan": "name-only",
+    "fw-occam": "name-only",
+    "fw-hanlon": "name-only",
+    "fw-metacog-critique": "name-only",
+    "fw-metacog-confidence": "name-only"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/req-metacognition-gate.sh",
+            "timeout": 10,
+            "onFailure": "continue"
+          },
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/req-metacognition-gate.ps1"
+            ],
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ]
+  }
+}
